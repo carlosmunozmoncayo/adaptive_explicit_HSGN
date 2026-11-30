@@ -296,7 +296,7 @@ def setrun(claw_pkg='geoclaw'):
     amrdata.max1d = 40 #flag_max_patch_size PLEASE DO NOT DELETE THIS COMMENT
 
     # max number of refinement levels:
-    amrdata.amr_levels_max = 1 #flag_max_levels PLEASE DO NOT DELETE THIS COMMENT
+    amrdata.amr_levels_max = 2 #flag_max_levels PLEASE DO NOT DELETE THIS COMMENT
 
     # List of refinement ratios at each level (length at least amr_level_max-1)
     amrdata.refinement_ratios_x = [4,2]

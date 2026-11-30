@@ -26,6 +26,9 @@ flag_dom_sizey="flag_dom_sizey" #Goes in setrun.py
 flag_final_time="flag_final_time" #Goes in setrun.py
 flag_mx="flag_mx" #Goes in setrun.py
 flag_my="flag_my" #Goes in setrun.py
+# 2 levels, as in the HSGN-family sweep (../run_automated_mx_alpha_refinement.sh) and in the paper's Figure 19.
+# Set explicitly: do not depend on the committed value or on what other scripts left in setrun.py
+flag_max_levels="flag_max_levels" #Goes in setrun.py
 
 donotdelete="PLEASE DO NOT DELETE THIS COMMENT" #String to identify lines to be replaced in setrun.py
 #Name of files
@@ -61,7 +64,8 @@ for i in "${!list_final_times[@]}"; do
     new_line_final_time="        clawdata.tfinal = ${tf}  #${flag_final_time}  ${donotdelete}"
     new_line_mx="    clawdata.num_cells[0] = ${mx}      #${flag_mx}  ${donotdelete}"
     new_line_my="    clawdata.num_cells[1] = ${my}      #${flag_my}  ${donotdelete}"
-    
+    new_line_max_levels="    amrdata.amr_levels_max = 2 #${flag_max_levels}  ${donotdelete}"
+
     #Insert line in setrun.py
     if [[ "$OSTYPE" == "darwin"* ]]; then
         sed -i '' "s/^.*${flag_dom_sizex}.*$/${new_line_dom_size0}/" "${setrun}"
@@ -69,12 +73,14 @@ for i in "${!list_final_times[@]}"; do
         sed -i '' "s/^.*${flag_final_time}.*$/${new_line_final_time}/" "${setrun}"
         sed -i '' "s/^.*${flag_mx}.*$/${new_line_mx}/" "${setrun}"
         sed -i '' "s/^.*${flag_my}.*$/${new_line_my}/" "${setrun}"
+        sed -i '' "s/^.*${flag_max_levels}.*$/${new_line_max_levels}/" "${setrun}"
     else
         sed -i "s/^.*${flag_dom_sizex}.*$/${new_line_dom_size0}/" "${setrun}"
         sed -i "s/^.*${flag_dom_sizey}.*$/${new_line_dom_size1}/" "${setrun}"
         sed -i "s/^.*${flag_final_time}.*$/${new_line_final_time}/" "${setrun}"
         sed -i "s/^.*${flag_mx}.*$/${new_line_mx}/" "${setrun}"
         sed -i "s/^.*${flag_my}.*$/${new_line_my}/" "${setrun}"
+        sed -i "s/^.*${flag_max_levels}.*$/${new_line_max_levels}/" "${setrun}"
     fi
     
     #Run simulation

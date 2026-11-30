@@ -13,3 +13,8 @@ To generate the side by side comparison of Figure 1:
 3. Generate the data for Linear Free Surface Euler with the spectral method in linear_water_waves_problem.ipynb.
 4. Finally, the comparison can be made with the notebook compare_all_w_Euler.ipynb.
 
+Notes:
+- SGN runs need GeoClaw's 2D Boussinesq solver with alpha=1 (see `../tohoku/README.md`) and PETSc.
+- The radial-flat times in Figure 18 (`../cost_scaling/raw_cost.py`) use this setup as committed (100x100, 2 levels) for SWE/mbHSGN/HSGN
+  (`run_automated_2d.sh`, OMP 8), and GeoClaw's `examples/bouss/radial_flat` unchanged for SGN (same `.data` files; OMP 8, `BOUSS_MPI_PROCS=8`).
+
