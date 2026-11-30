@@ -8,6 +8,11 @@ import matplotlib.colors as mcolors
 norm = mcolors.Normalize(vmin=-0.05, vmax=0.05)
 path = './_output_mbHSGN'  # run_automated_2d.sh writes mbHSGN (EDC, Bouss_Hyp_rel=-1) here
 
+def frame_time(frame_no, path=path):
+    # Output time of a frame (first entry of fort.tXXXX); frames are not 1 s apart
+    with open(f"{path}/fort.t{frame_no:04d}") as f:
+        return float(f.readline().split()[0])
+
 def read_all_patches(frame_nos, remove_overlaps=True,
                      variable_index=0, offset_z=0,
                      format='ascii'):
@@ -112,7 +117,7 @@ if __name__ == "__main__":
     print("Plotting...")
     for idx_frame, patches in enumerate(all_frames):
         fill_one_axis_surface_2D(axes[idx_frame], patches,cmap="RdBu_r",norm=norm)
-        axes[idx_frame].set_title(f"t={frame_nos[idx_frame]}s")
+        axes[idx_frame].set_title(f"t={frame_time(frame_nos[idx_frame]):g}s")
         axes[idx_frame].set_xlabel('x (m)')
         if idx_frame>0:
             axes[idx_frame].set_yticklabels([])
@@ -150,7 +155,7 @@ if __name__ == "__main__":
 
     axes.plot(xc_1d, eta_1d, label="1D HSGN with forcing source", linewidth=2, color='k')
     axes.plot(xc_2d, eta_2d, label=f"2D HSGN across $x=y$", linewidth=2,color='green')
-    axes.set_title(f"t={frame_nos[-1]}s")
+    axes.set_title(f"t={sol_2d.t:g}s")
 
     axes.set_xlabel('radial distance (m)')
     axes.set_ylabel(r'$\eta (m)$')

@@ -29,6 +29,11 @@ flag_final_time="flag_final_time" #Goes in setrun.py
 flag_mx="flag_mx" #Goes in setrun.py
 flag_my="flag_my" #Goes in setrun.py
 
+# Set explicitly: do not depend on what other scripts left in setrun.py
+flag_max_levels="flag_max_levels" #Goes in setrun.py
+flag_EDC_alpha="flag_EDC_alpha" #Goes in setrun.py
+alpha="3.0" #Value of alpha for HSGN simulations
+
 #Name of files
 makefile="Makefile"
 setrun="setrun.py"
@@ -55,7 +60,9 @@ for i in "${!list_final_times[@]}"; do
     new_line_final_time="        clawdata.tfinal = ${tf}  #${flag_final_time} PLEASE DO NOT DELETE THIS COMMENT"
     new_line_mx="    clawdata.num_cells[0] = ${mx}      #${flag_mx} PLEASE DO NOT DELETE THIS COMMENT"
     new_line_my="    clawdata.num_cells[1] = ${my}      #${flag_my} PLEASE DO NOT DELETE THIS COMMENT"
-    
+    new_line_max_levels="    amrdata.amr_levels_max = 2 #${flag_max_levels} PLEASE DO NOT DELETE THIS COMMENT"
+    new_line_alpha="    alpha = ${alpha}      #${flag_EDC_alpha} PLEASE DO NOT DELETE THIS COMMENT"
+
     #Insert line in setrun.py
     if [[ "$OSTYPE" == "darwin"* ]]; then
         sed -i '' "s/^.*${flag_dom_sizex}.*$/${new_line_dom_size0}/" "${setrun}"
@@ -63,12 +70,16 @@ for i in "${!list_final_times[@]}"; do
         sed -i '' "s/^.*${flag_final_time}.*$/${new_line_final_time}/" "${setrun}"
         sed -i '' "s/^.*${flag_mx}.*$/${new_line_mx}/" "${setrun}"
         sed -i '' "s/^.*${flag_my}.*$/${new_line_my}/" "${setrun}"
+        sed -i '' "s/^.*${flag_max_levels}.*$/${new_line_max_levels}/" "${setrun}"
+        sed -i '' "s/^.*${flag_EDC_alpha}.*$/${new_line_alpha}/" "${setrun}"
     else
         sed -i "s/^.*${flag_dom_sizex}.*$/${new_line_dom_size0}/" "${setrun}"
         sed -i "s/^.*${flag_dom_sizey}.*$/${new_line_dom_size1}/" "${setrun}"
         sed -i "s/^.*${flag_final_time}.*$/${new_line_final_time}/" "${setrun}"
         sed -i "s/^.*${flag_mx}.*$/${new_line_mx}/" "${setrun}"
         sed -i "s/^.*${flag_my}.*$/${new_line_my}/" "${setrun}"
+        sed -i "s/^.*${flag_max_levels}.*$/${new_line_max_levels}/" "${setrun}"
+        sed -i "s/^.*${flag_EDC_alpha}.*$/${new_line_alpha}/" "${setrun}"
     fi
     #Update number of processors
     export FFLAGS='-O2 -fopenmp'

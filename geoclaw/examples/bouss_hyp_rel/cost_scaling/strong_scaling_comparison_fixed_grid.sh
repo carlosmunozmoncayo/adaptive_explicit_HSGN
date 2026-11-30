@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BASE_DIR="_output_strong_scaling_fixed_grid/_output_strong_scaling"
+BASE_DIR="_output_strong_scaling_fixed_grid"
 
 # Define the ordered list of proc directories
 PROC_ORDER=(proc_1 proc_2 proc_4 proc_8 proc_16 proc_32 proc_64 proc_80 proc_96)
